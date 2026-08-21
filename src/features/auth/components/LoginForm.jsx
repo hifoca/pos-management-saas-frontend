@@ -41,7 +41,7 @@ const LoginForm = () => {
         if (response.status == 200) {
           toast.success("Đăng nhập thành công!");
           setUser(response.data.user);
-          setTimeout(() => navigate("/"), 1500);
+          setTimeout(() => navigate("/cashier"), 1500);
         }
       } catch (error) {
         const status = error.response.data.status;

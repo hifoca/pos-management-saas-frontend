@@ -1,8 +1,8 @@
 import axios from "axios";
+import { BASE_URL } from "@/config/api";
 
 
 
-const BASE_URL = "http://localhost:8080/api/v1";
 
 export const login = async(data) => {
   return await axios.post(`${BASE_URL}/auth/login`, data, {
