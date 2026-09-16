@@ -40,8 +40,10 @@ const LoginForm = () => {
         const response = await login(values);
         if (response.status == 200) {
           toast.success("Đăng nhập thành công!");
-          setUser(response.data.user);
-          setTimeout(() => navigate("/cashier"), 1500);
+          
+          
+          setUser(response.data.data.user);
+          setTimeout(() => navigate("/cashier"), 1000);
         }
       } catch (error) {
         const status = error.response.data.status;

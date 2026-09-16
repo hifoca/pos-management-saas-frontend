@@ -1,6 +1,11 @@
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/store/authStore";
+import { NavLink } from "react-router-dom";
 
 const Header = () => {
+  const { user } = useAuthStore();
+  
+  
   return (
     <header className="p-4 border bg-white shadow-lg mb-3 ">
       <div className="flex justify-evenly items-center">
@@ -14,16 +19,18 @@ const Header = () => {
               className="w-12 h-12 rounded-full over-cover"
             />
           </div>
-          <p>Xin chào: Nguyen Van A</p>
+          <p>Xin chào: {user.fullName}</p>
         </div>
 
         {/* Navigation */}
-        <div className="flex gap-6">
-          <div>POS Terminal</div>
-          <div>Lịch sử mua hàng</div>
-          <div>Khách hàng</div>
-          <div>Ca làm</div>
-        </div>
+        <nav className="flex gap-6">
+          <NavLink to="/cashier" className={({isActive})=> {return isActive ? "text-red-500": ""}}>POS Terminal</NavLink>
+          <NavLink to="/purchase-history" className={({isActive})=> {return isActive ? "text-red-500": ""}}>Lịch sử mua hàng</NavLink>
+          <NavLink to="/customer" className={({isActive})=> {return isActive ? "text-red-500": ""}}>Khách hàng</NavLink>
+          <NavLink to="/shift" className={({isActive})=> {return isActive ? "text-red-500": ""}}>Ca làm</NavLink>
+          
+
+        </nav>
 
         <div>
           <Button variant="destructive" className="px-4 text-md">Logout</Button>

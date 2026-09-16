@@ -1,13 +1,33 @@
+import { useProductStore } from "@/store/productStore";
+
 const ProductElement = ({ product }) => {
+
+  const {  setSelectedProduct, selectedProducts }  = useProductStore()
+
+  const existingCartItem = selectedProducts.find((item)=> item.id === product.id)
+  const cartItemQuantity = existingCartItem !== undefined ? existingCartItem.quantity : 0;
+
   return (
-    <div className="rounded-xl border border-gray-200 bg-white shadow-sm ">
+    <div className="rounded-xl border border-gray-200 bg-white shadow-sm transition hover:cursor-pointer hover:border-green-800 hover:shadow-md" onClick={()=> {setSelectedProduct(product)}}>
       {/* Image */}
-      <div className="flex h-48 items-center justify-center bg-gray-50 p-4">
+      <div className="relative flex h-65 items-center justify-center bg-gray-50 p-4">
         <img
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-contain "
         />
+
+        {product.stockQuantity != null && (
+          product.stockQuantity > 10 ? (
+            <div className="absolute top-2 left-2 rounded-full bg-orange-400 px-2 py-1 text-xs font-medium text-white">
+              Còn {product.stockQuantity - cartItemQuantity} sản phẩm
+            </div>
+          ) : (
+            <div className="absolute top-2 left-2 rounded-full bg-red-400 px-2 py-1 text-xs font-medium text-white">
+              Còn {product.stockQuantity - cartItemQuantity} sản phẩm
+            </div>
+          )
+        )}
       </div>
 
       {/* Information */}

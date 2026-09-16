@@ -20,21 +20,23 @@ const ProductList = () => {
     const callAPIProduct = async () => {
       try {
         const response = await getAllProducts(keyword, page, category);
+
+
         setDataProduct(response.data.data.items);
         setTotalPage(Number(response.data.data.totalPage));
-      } catch (error) {}
+      } catch (error) { }
     };
 
     callAPIProduct();
-  }, [keyword, page,category]);
+  }, [keyword, page, category]);
 
   useEffect(() => {
     const callAPI = async () => {
       try {
         const responseCategory = await getCategoryAll();
         setDataCategory(responseCategory.data.data);
-        console.log(responseCategory.data.data);
-      } catch (error) {}
+
+      } catch (error) { }
     };
     callAPI();
   }, []);
@@ -51,53 +53,53 @@ const ProductList = () => {
       setSearchParams({
         page: page,
       });
-    }else if(keyword && page){
-        setSearchParams({
+    } else if (keyword && page) {
+      setSearchParams({
         keyword: keyword,
         page: page,
       });
-    } 
-    else if(category && page) {
+    }
+    else if (category && page) {
       setSearchParams({
         category: category,
         page: page
       })
-    }else{
+    } else {
       setSearchParams({
         category: category
       })
     }
   };
 
-  const handleCategoryChange = (category)=> {
-    if(category !== "All"){
-       setSearchParams({
-      category: category
+  const handleCategoryChange = (category) => {
+    if (category !== "All") {
+      setSearchParams({
+        category: category
 
-    })
+      })
 
-    }else{
+    } else {
       setSearchParams("")
     }
-   
+
 
   }
 
   return (
     <>
-      <div className="h-150 overflow-y-auto p-3">
+      <div className="h-200 overflow-y-auto p-3">
         <Form functionHandleSubmit={handleSubmit} />
         <Swiper slidesPerView="auto" spaceBetween={8} className="mb-4">
           <SwiperSlide className="!w-auto">
-              <button className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-blue-50" onClick={()=> {handleCategoryChange("All")}}>
-                Tất cả
-              </button>
-            </SwiperSlide>
+            <button className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-green-400" onClick={() => { handleCategoryChange("All") }}>
+              Tất cả
+            </button>
+          </SwiperSlide>
 
 
           {dataCategory.map((category) => (
             <SwiperSlide key={category.id} className="!w-auto">
-              <button className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-blue-50" onClick={()=> {handleCategoryChange(category.name)}} >
+              <button className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-green-400" onClick={() => { handleCategoryChange(category.name) }} >
                 {category.name}
               </button>
             </SwiperSlide>
