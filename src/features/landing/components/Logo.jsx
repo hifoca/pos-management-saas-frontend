@@ -10,7 +10,7 @@ const Logo = () => {
                   </svg>
 
                 </div>
-                <h2 className="text-xl text-[#008B5D]">POS Pro</h2>
+                <h2 className="text-2xl text-[#008B5D] font-bold">POS Pro</h2>
             </div>
     </>
   )

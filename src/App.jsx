@@ -1,4 +1,5 @@
-import LandingPage from "./features/landing/pages/LandingPage"
+
+import AppRoutes from "./routes/AppRoutes"
 
 
 
@@ -8,7 +9,8 @@ function App() {
 
   return (
     <>
-      <LandingPage/>
+      
+      <AppRoutes/>
       
       
     </>
