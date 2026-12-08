@@ -1,16 +1,81 @@
-# React + Vite
+# POS Management SaaS - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Giao diện web cho hệ thống quản lý bán hàng (POS) dạng SaaS: trang giới thiệu, đăng nhập và màn hình bán hàng cho thu ngân.
 
-Currently, two official plugins are available:
+Backend: [pos-management-saas-backend](https://github.com/hifoca/pos-management-saas-backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Công nghệ
 
-## React Compiler
+| Thành phần | Thư viện |
+|---|---|
+| UI | React 19, Vite 8 |
+| Routing | React Router 7 |
+| Style | Tailwind CSS 4, shadcn/ui (Base UI), lucide-react |
+| State | Zustand (có `persist`) |
+| Form | Formik |
+| HTTP | Axios |
+| Thông báo | Sonner |
+| Lint | ESLint 10 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chức năng hiện có
 
-## Expanding the ESLint configuration
+- **Landing page** (`/`): giới thiệu sản phẩm, bảng giá các gói
+- **Đăng nhập** (`/login`)
+- **Màn hình thu ngân** (`/cashier`): chọn sản phẩm, giỏ hàng, chọn khách hàng, tạo đơn và thanh toán
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cấu trúc thư mục
+
+```text
+src/
+├── components/ui/   # Component dùng chung (shadcn/ui)
+├── config/          # Cấu hình, gồm BASE_URL của API
+├── features/        # Chia theo tính năng
+│   ├── auth/        # Đăng nhập
+│   ├── landing/     # Trang giới thiệu
+│   └── pos/         # Màn hình bán hàng
+├── layouts/         # Layout chung
+├── lib/             # Hàm tiện ích
+├── routes/          # Định nghĩa route
+├── service/         # Gọi API (axios)
+└── store/           # Zustand store (auth, product, customer)
+```
+
+Alias `@` trỏ tới thư mục `src` (cấu hình trong `vite.config.js`).
+
+## Yêu cầu
+
+- Node.js 20 trở lên (đã chạy thử với Node 24)
+- Backend đang chạy tại `http://localhost:8080`
+
+## Chạy dự án
+
+```bash
+npm install
+npm run dev
+```
+
+Mở http://localhost:5173.
+
+| Lệnh | Mô tả |
+|---|---|
+| `npm run dev` | Chạy dev server có HMR |
+| `npm run build` | Build production ra thư mục `dist/` |
+| `npm run preview` | Chạy thử bản build |
+| `npm run lint` | Kiểm tra ESLint |
+
+## Kết nối backend
+
+- Địa chỉ API đang đặt cố định trong `src/config/api.js`:
+
+  ```js
+  export const BASE_URL = "http://localhost:8080/api/v1";
+  ```
+
+  Khi triển khai, đổi giá trị này sang URL của backend.
+- Backend xác thực bằng **cookie** (JWT). Mọi request axios đều cần `withCredentials: true`, các service hiện tại đã bật sẵn.
+- Backend chỉ cho phép CORS từ `http://localhost:5173`, vì vậy cần chạy dev server đúng cổng này.
+
+## Lưu ý
+
+- Các store (`auth`, `product`, `customer`) lưu vào `localStorage` qua Zustand `persist`.
+- `dist/` và `node_modules/` đã nằm trong `.gitignore`.

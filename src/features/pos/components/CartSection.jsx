@@ -6,10 +6,28 @@ import { Button } from "@/components/ui/button";
 import { useCustomerStore } from "@/store/customerStore";
 import { useState } from "react";
 import orderService from "@/service/orderService";
+import { data } from "react-router-dom";
 
 
 function calculateTotal(arrayProducts) {
   return arrayProducts.reduce((sum, item) => { return sum + item.sellingPrice * item.quantity }, 0)
+}
+
+function submitSePayForm(url, fields) {
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = url;
+
+  Object.entries(fields).forEach(([name, value]) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value ?? "";
+    form.appendChild(input);
+  });
+
+  document.body.appendChild(form);
+  form.submit();
 }
 
 const CartSection = () => {
@@ -19,6 +37,7 @@ const CartSection = () => {
 
   const [points, setPoints] = useState(null)
   const [appliedPoints, setAppliedPoints] = useState(null)
+  const [paymentType, setPaymentType] = useState("QR")
 
   const [error, setError] = useState(false)
 
@@ -44,12 +63,18 @@ const CartSection = () => {
         productId: p.id,      
         quantity: p.quantity  
       })),
-      pointsUsed: appliedPoints 
+      pointsUsed: appliedPoints ?? 0,
+      paymentType
     };
     try {
       const response = await orderService(orderData)
+      const checkout = response.data.data
+      submitSePayForm(checkout.checkoutUrl, checkout.signedFields)
+      
       
     } catch (error) {
+      console.log(error);
+      
       
     }
 
@@ -170,6 +195,34 @@ const CartSection = () => {
               }
 
 
+            </div>
+
+            <div className="space-y-2 border-b-2 pb-3">
+              <p className="font-medium text-gray-900">Phương thức thanh toán</p>
+              <div className="grid grid-cols-2 gap-2">
+                <label className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 transition ${paymentType === "QR" ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600" : "border-gray-200 hover:border-blue-300"}`}>
+                  <input
+                    type="radio"
+                    name="paymentType"
+                    value="QR"
+                    checked={paymentType === "QR"}
+                    onChange={(event) => setPaymentType(event.target.value)}
+                    className="accent-blue-600"
+                  />
+                  <span className="flex flex-col">
+                    <span className="font-medium text-gray-900">Quét mã QR</span>
+                    <span className="text-xs text-gray-500">Thanh toán qua ngân hàng</span>
+                  </span>
+                </label>
+
+                <div aria-disabled="true" className="flex cursor-not-allowed items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 p-3 opacity-60">
+                  <input type="radio" name="paymentType" value="CASH" disabled className="accent-blue-600" />
+                  <span className="flex flex-col">
+                    <span className="font-medium text-gray-700">Tiền mặt</span>
+                    <span className="text-xs text-gray-500">Chưa được hỗ trợ</span>
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div className="">
